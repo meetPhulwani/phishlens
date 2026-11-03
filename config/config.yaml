@@ -1,0 +1,57 @@
+# PhishLens configuration
+# All paths are relative to the project root.
+
+dataset:
+  csv_path: "data/PhiUSIIL_Phishing_URL_Dataset.csv"
+  # Official source: https://archive.ics.uci.edu/dataset/967/phiusil-phishing-url-dataset
+  # Accessed: 2026-11-02
+  # Direct download: https://archive.ics.uci.edu/static/public/967/phiusiil+phishing+url+dataset.zip
+  target_column: "label"            # raw column: 1 = legitimate, 0 = phishing
+  # We invert it so that phishing = 1 is the POSITIVE class everywhere.
+  # Optional stratified subsample for low-memory machines (null = use all rows).
+  sample_size: null
+
+columns:
+  # String identifiers / free text - never used as model inputs.
+  identifiers: ["FILENAME", "URL", "Domain", "TLD", "Title"]
+  # Features excluded because they leak the target:
+  # - URLSimilarityIndex: equals exactly 100.0 for every legitimate record
+  #   (std = 0 within class 1), making it a near-deterministic target proxy.
+  # - TLDLegitimateProb: a target encoding of TLD computed over the full
+  #   dataset, so it embeds label statistics from what becomes the test set.
+  leakage: ["URLSimilarityIndex", "TLDLegitimateProb"]
+
+split:
+  test_size: 0.2
+  random_seed: 42
+  stratify: true
+
+models:
+  logistic_regression:
+    max_iter: 2000
+  decision_tree:
+    max_depth: 20
+  random_forest:
+    n_estimators: 100
+    n_jobs: -1
+
+feature_selection:
+  # Random Forest impurity importance computed on TRAINING data only.
+  method: "random_forest_importance"
+  top_k: 10
+  # Predeclared acceptance threshold (declared before running the comparison):
+  # the reduced model is acceptable if its test F1 drops by less than 0.01
+  # compared to the full-feature model of the same algorithm.
+  max_f1_drop: 0.01
+
+timing:
+  batch_size: 1000     # rows per timed prediction batch
+  n_repeats: 20        # repetitions for inference timing
+
+explainability:
+  shap_sample_size: 2000   # test rows used for the SHAP summary
+
+paths:
+  models_dir: "models"
+  results_dir: "reports/results"
+  figures_dir: "reports/results/figures"
