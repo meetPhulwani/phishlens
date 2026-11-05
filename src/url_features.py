@@ -10,12 +10,13 @@ Feature definitions
 -------------------
 url_length            total characters in the URL
 hostname_length       characters in the hostname
-num_dots              '.' characters in the full URL
+num_dots              '.' characters in the hostname after ignoring a
+                      leading 'www.' (so example.com and www.example.com match)
 num_hyphens           '-' characters in the full URL
 num_digits            digit characters in the full URL
 digit_ratio           num_digits / url_length
-num_subdomains        dot-separated hostname labels beyond domain + TLD
-                      (a leading 'www.' counts as a subdomain)
+num_subdomains        extra hostname labels beyond domain + TLD
+                      (a leading 'www.' is ignored; it is not an extra subdomain)
 is_ip_host            1 if the hostname is an IPv4/IPv6 address
 has_at_symbol         1 if '@' appears in the URL
 num_path_separators   '/' characters in the path component
@@ -74,10 +75,14 @@ def validate_url(url: str, max_length: int | None = MAX_URL_LENGTH) -> str:
     URLValidationError with a user-readable message. ``max_length`` guards
     interactive input; pass None for trusted batch extraction (the dataset
     contains a few URLs longer than the interactive cap).
+
+    A missing scheme defaults to https, matching how modern browsers treat a
+    typed hostname. Wrapping quotes and angle brackets from copy-paste are
+    stripped.
     """
     if not isinstance(url, str):
         raise URLValidationError("URL must be a string.")
-    url = url.strip()
+    url = url.strip().strip("<>").strip().strip("\"'")
     if not url:
         raise URLValidationError("URL is empty.")
     if max_length is not None and len(url) > max_length:
@@ -85,7 +90,7 @@ def validate_url(url: str, max_length: int | None = MAX_URL_LENGTH) -> str:
     if any(ch.isspace() for ch in url):
         raise URLValidationError("URL must not contain whitespace.")
     if "://" not in url:
-        url = "http://" + url
+        url = "https://" + url
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https"):
         raise URLValidationError("Only http and https URLs are supported.")
@@ -93,6 +98,11 @@ def validate_url(url: str, max_length: int | None = MAX_URL_LENGTH) -> str:
         raise URLValidationError("URL has no recognizable hostname.")
     if "." not in parsed.hostname and not _is_ip(parsed.hostname):
         raise URLValidationError("Hostname looks incomplete (no dot and not an IP).")
+    # Browsers often add a trailing slash to a bare host. That extra character
+    # is an empty path, not a real directory, but it changed url_length enough
+    # to flip the lexical model from legitimate to phishing.
+    if parsed.path == "/":
+        url = parsed._replace(path="").geturl()
     return url
 
 
@@ -119,25 +129,31 @@ def extract_features(url: str, max_length: int | None = MAX_URL_LENGTH) -> dict[
     hostname = parsed.hostname or ""
     lower = url.lower()
 
-    labels = hostname.split(".") if hostname else []
+    labels = [p for p in hostname.split(".") if p] if hostname else []
     is_ip = _is_ip(hostname)
-    # labels beyond "domain.tld"; IP hosts have no subdomains
+    # A leading "www." is the default public hostname, not an extra subdomain.
+    # Treating it as one made ordinary sites (google.com vs www.google.com)
+    # look unlike the dataset's legitimate homepages.
+    if labels and labels[0].lower() == "www":
+        labels = labels[1:]
     num_subdomains = 0 if is_ip else max(len(labels) - 2, 0)
 
     num_digits = sum(ch.isdigit() for ch in url)
     special = re.sub(r"[A-Za-z0-9./:\-]", "", url)
+    # A lone trailing slash is an empty path, not a real directory.
+    path_seps = 0 if parsed.path in ("", "/") else parsed.path.count("/")
 
     return {
         "url_length": float(len(url)),
         "hostname_length": float(len(hostname)),
-        "num_dots": float(url.count(".")),
+        "num_dots": float(".".join(labels).count(".") if labels else 0),
         "num_hyphens": float(url.count("-")),
         "num_digits": float(num_digits),
         "digit_ratio": num_digits / len(url),
         "num_subdomains": float(num_subdomains),
         "is_ip_host": float(is_ip),
         "has_at_symbol": float("@" in url),
-        "num_path_separators": float(parsed.path.count("/")),
+        "num_path_separators": float(path_seps),
         "num_query_params": float(len(parse_qsl(parsed.query, keep_blank_values=True))),
         "is_https": float(parsed.scheme == "https"),
         "num_special_chars": float(len(special)),

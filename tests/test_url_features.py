@@ -15,7 +15,7 @@ def test_feature_values_for_known_url():
     f = extract_features("https://sub.example.com/a/b?x=1&y=2")
     assert f["url_length"] == len("https://sub.example.com/a/b?x=1&y=2")
     assert f["hostname_length"] == len("sub.example.com")
-    assert f["num_dots"] == 2  # both dots are in the hostname
+    assert f["num_dots"] == 2  # hostname dots after ignoring www
     assert f["num_subdomains"] == 1
     assert f["is_https"] == 1
     assert f["num_query_params"] == 2
@@ -34,8 +34,25 @@ def test_ip_host_and_suspicious_token():
 
 def test_scheme_added_when_missing():
     f = extract_features("example.com")
-    assert f["is_https"] == 0
+    assert f["is_https"] == 1
     assert f["hostname_length"] == len("example.com")
+
+
+def test_www_is_not_counted_as_subdomain():
+    www = extract_features("https://www.example.com")
+    apex = extract_features("https://example.com")
+    assert www["num_subdomains"] == 0
+    assert apex["num_subdomains"] == 0
+    assert www["num_dots"] == apex["num_dots"] == 1
+    assert extract_features("https://login.example.com")["num_subdomains"] == 1
+
+
+def test_trailing_slash_is_empty_path():
+    slash = extract_features("https://example.com/")
+    bare = extract_features("https://example.com")
+    assert slash["num_path_separators"] == 0
+    assert slash["url_length"] == bare["url_length"]
+    assert extract_features("https://example.com/a/b")["num_path_separators"] == 2
 
 
 def test_feature_order_and_vector():
@@ -72,4 +89,5 @@ def test_long_url_allowed_when_cap_disabled():
 
 
 def test_validate_url_normalizes():
-    assert validate_url("example.com").startswith("http://")
+    assert validate_url("example.com").startswith("https://")
+    assert validate_url("<https://example.com>").startswith("https://")

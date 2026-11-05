@@ -47,6 +47,19 @@ def test_predict_url_returns_valid_result(artifacts):
     assert list(result["features"].keys()) == FEATURE_ORDER
 
 
+def test_common_sites_are_not_all_flagged(artifacts):
+    """Bare well-known hostnames should not all come back as phishing."""
+    wiki = predict_url("https://www.wikipedia.org", artifacts)
+    assert wiki["predicted_class"] == "legitimate"
+    google = predict_url("google.com", artifacts)
+    assert google["predicted_class"] == "legitimate"
+    phishing = predict_url(
+        "http://secure-login-verify.paypa1-account.tk/webscr/update?id=1",
+        artifacts,
+    )
+    assert phishing["predicted_class"] == "phishing"
+
+
 def test_predict_feature_row_roundtrip(artifacts):
     """A real dataset row must predict through the tabular model."""
     config = load_config()
