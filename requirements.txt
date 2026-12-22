@@ -1,10 +1,10 @@
-# Tested with Python 3.11.2 on Windows (2026-11-02)
-pandas>=2.2
-numpy>=1.26
-scikit-learn>=1.5
+# Saved .joblib models were trained with scikit-learn==1.5.2 (use Python 3.11, 3.12, or 3.13 on Streamlit Cloud)
+pandas>=2.2,<3.0
+numpy>=1.26,<2.3
+scikit-learn==1.5.2
 matplotlib>=3.8
 seaborn>=0.13
-streamlit>=1.38
+streamlit>=1.38,<1.50
 shap>=0.46
 joblib>=1.4
 pytest>=8.0
