@@ -1,0 +1,328 @@
+{
+  "dataset_version": "UCI PhiUSIIL (ID 967) v1.0",
+  "feature_schema_version": "2.0 (domain-aware split, 48 tabular, 37 enriched lexical)",
+  "model_version": "2.0.0",
+  "created_utc": "2026-11-05T05:04:35.784717+00:00",
+  "python": "3.13.5",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "random_seed": 42,
+  "split_method": "Domain-aware (GroupShuffleSplit)",
+  "test_size": 0.2,
+  "n_train": 188738,
+  "n_test": 46632,
+  "dataset": {
+    "n_rows": 235370,
+    "n_columns": 56,
+    "n_eligible_features": 48,
+    "n_phishing": 100520,
+    "n_legitimate": 134850,
+    "n_unique_domains": 220086,
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "raw_target_column": "label",
+    "positive_class": "phishing (is_phishing = 1, raw label = 0)",
+    "excluded_identifiers": [
+      "FILENAME",
+      "URL",
+      "Domain",
+      "TLD",
+      "Title"
+    ],
+    "excluded_leakage": [
+      "URLSimilarityIndex",
+      "TLDLegitimateProb"
+    ],
+    "domain_aware_split": true
+  },
+  "full_feature_columns": [
+    "URLLength",
+    "DomainLength",
+    "IsDomainIP",
+    "CharContinuationRate",
+    "URLCharProb",
+    "TLDLength",
+    "NoOfSubDomain",
+    "HasObfuscation",
+    "NoOfObfuscatedChar",
+    "ObfuscationRatio",
+    "NoOfLettersInURL",
+    "LetterRatioInURL",
+    "NoOfDegitsInURL",
+    "DegitRatioInURL",
+    "NoOfEqualsInURL",
+    "NoOfQMarkInURL",
+    "NoOfAmpersandInURL",
+    "NoOfOtherSpecialCharsInURL",
+    "SpacialCharRatioInURL",
+    "IsHTTPS",
+    "LineOfCode",
+    "LargestLineLength",
+    "HasTitle",
+    "DomainTitleMatchScore",
+    "URLTitleMatchScore",
+    "HasFavicon",
+    "Robots",
+    "IsResponsive",
+    "NoOfURLRedirect",
+    "NoOfSelfRedirect",
+    "HasDescription",
+    "NoOfPopup",
+    "NoOfiFrame",
+    "HasExternalFormSubmit",
+    "HasSocialNet",
+    "HasSubmitButton",
+    "HasHiddenFields",
+    "HasPasswordField",
+    "Bank",
+    "Pay",
+    "Crypto",
+    "HasCopyrightInfo",
+    "NoOfImage",
+    "NoOfCSS",
+    "NoOfJS",
+    "NoOfSelfRef",
+    "NoOfEmptyRef",
+    "NoOfExternalRef"
+  ],
+  "selected_features": [
+    "NoOfExternalRef",
+    "LineOfCode",
+    "NoOfImage",
+    "NoOfSelfRef",
+    "NoOfJS",
+    "HasSocialNet",
+    "NoOfCSS",
+    "HasCopyrightInfo",
+    "IsHTTPS",
+    "NoOfOtherSpecialCharsInURL"
+  ],
+  "feature_selection": {
+    "method": "random_forest_importance",
+    "top_k": 10,
+    "predeclared_max_f1_drop": 0.01,
+    "acceptance_checks": {
+      "logistic_regression": {
+        "f1_full": 0.9993,
+        "f1_reduced": 0.9964,
+        "f1_drop": 0.0029,
+        "acceptable": true
+      },
+      "decision_tree": {
+        "f1_full": 0.9989,
+        "f1_reduced": 0.9973,
+        "f1_drop": 0.0016,
+        "acceptable": true
+      },
+      "random_forest": {
+        "f1_full": 0.9999,
+        "f1_reduced": 0.999,
+        "f1_drop": 0.0009,
+        "acceptable": true
+      }
+    }
+  },
+  "url_model": {
+    "primary": "url_char_ngram_lr",
+    "calibration_method": "sigmoid (Platt scaling)",
+    "ngram_range": [
+      3,
+      5
+    ],
+    "max_features": 20000,
+    "threshold_low": 0.3,
+    "threshold_high": 0.7,
+    "default_threshold": 0.25,
+    "low_fpr_threshold": 0.95,
+    "high_recall_threshold": 0.05,
+    "in_distribution_metrics": {
+      "accuracy": 0.9977,
+      "precision": 0.9998,
+      "recall": 0.9947,
+      "f1": 0.9973,
+      "fpr": 0.0001,
+      "fnr": 0.0053,
+      "roc_auc": 0.9989
+    }
+  },
+  "url_model_features": [
+    "url_length",
+    "hostname_length",
+    "num_dots",
+    "num_hyphens",
+    "num_digits",
+    "digit_ratio",
+    "num_subdomains",
+    "is_ip_host",
+    "has_at_symbol",
+    "num_path_separators",
+    "num_query_params",
+    "is_https",
+    "num_special_chars",
+    "has_suspicious_token",
+    "hostname_entropy",
+    "tld_length",
+    "is_common_tld",
+    "is_suspicious_tld",
+    "num_hostname_labels",
+    "min_label_length",
+    "max_label_length",
+    "mean_label_length",
+    "has_punycode",
+    "has_unicode",
+    "has_homoglyphs",
+    "max_repeated_chars",
+    "subdomain_entropy",
+    "subdomain_digit_ratio",
+    "has_hex_or_random_subdomain",
+    "num_percent_encoded",
+    "has_consecutive_encodings",
+    "has_port",
+    "is_non_standard_port",
+    "has_fragment",
+    "fragment_length",
+    "has_redirect_keyword",
+    "brand_domain_mismatch",
+    "path_length",
+    "query_length",
+    "path_token_count",
+    "num_suspicious_tokens",
+    "token_count"
+  ],
+  "timing_conditions": {
+    "batch_size": 1000,
+    "n_repeats": 20,
+    "note": "prediction time only; model already loaded in memory"
+  },
+  "external_validation": {
+    "dataset_size": 70,
+    "primary_char_ngram_lr": {
+      "accuracy": 0.4714,
+      "precision": 0.4478,
+      "recall": 1.0,
+      "f1": 0.6186,
+      "fpr": 0.925,
+      "fnr": 0.0,
+      "roc_auc": 1.0
+    },
+    "legacy_lexical_rf": {
+      "accuracy": 0.4714,
+      "precision": 0.4478,
+      "recall": 1.0,
+      "f1": 0.6186,
+      "fpr": 0.925,
+      "fnr": 0.0,
+      "roc_auc": 0.5221
+    }
+  },
+  "confusion_matrices": {
+    "Logistic Regression (full)": [
+      [
+        26914,
+        9
+      ],
+      [
+        18,
+        19691
+      ]
+    ],
+    "Decision Tree (full)": [
+      [
+        26907,
+        16
+      ],
+      [
+        26,
+        19683
+      ]
+    ],
+    "Random Forest (full)": [
+      [
+        26922,
+        1
+      ],
+      [
+        3,
+        19706
+      ]
+    ],
+    "Logistic Regression (reduced)": [
+      [
+        26832,
+        91
+      ],
+      [
+        52,
+        19657
+      ]
+    ],
+    "Decision Tree (reduced)": [
+      [
+        26858,
+        65
+      ],
+      [
+        41,
+        19668
+      ]
+    ],
+    "Random Forest (reduced)": [
+      [
+        26905,
+        18
+      ],
+      [
+        22,
+        19687
+      ]
+    ],
+    "Char n-gram + Calibrated LR (char_ngram)": [
+      [
+        26920,
+        3
+      ],
+      [
+        105,
+        19604
+      ]
+    ],
+    "Word/Token n-gram LR (word_ngram)": [
+      [
+        26906,
+        17
+      ],
+      [
+        175,
+        19534
+      ]
+    ],
+    "Lexical Random Forest (lexical_37)": [
+      [
+        26906,
+        17
+      ],
+      [
+        70,
+        19639
+      ]
+    ]
+  },
+  "explainability": {
+    "method": "shap_tree_explainer",
+    "sample_size": 2000,
+    "plot": "D:\\Desktop\\Code\\Vidyalay ka karya\\ML\\Miniproject+LiteratureSurvey\\phishlens\\reports\\results\\figures\\shap_summary.png",
+    "ranking_file": "D:\\Desktop\\Code\\Vidyalay ka karya\\ML\\Miniproject+LiteratureSurvey\\phishlens\\reports\\results\\shap_global_importance.json",
+    "top_features": {
+      "LineOfCode": 0.1075,
+      "NoOfExternalRef": 0.0946,
+      "NoOfSelfRef": 0.0824,
+      "NoOfOtherSpecialCharsInURL": 0.0587,
+      "NoOfImage": 0.0537,
+      "IsHTTPS": 0.0473,
+      "NoOfJS": 0.0291,
+      "HasSocialNet": 0.0281,
+      "HasCopyrightInfo": 0.0121,
+      "NoOfCSS": 0.011
+    }
+  }
+}

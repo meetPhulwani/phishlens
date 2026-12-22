@@ -12,7 +12,7 @@ dataset:
   sample_size: null
 
 columns:
-  # String identifiers / free text - never used as model inputs.
+  # String identifiers / free text - never used as tabular model inputs.
   identifiers: ["FILENAME", "URL", "Domain", "TLD", "Title"]
   # Features excluded because they leak the target:
   # - URLSimilarityIndex: equals exactly 100.0 for every legitimate record
@@ -25,6 +25,8 @@ split:
   test_size: 0.2
   random_seed: 42
   stratify: true
+  domain_aware: true              # Use GroupShuffleSplit on Domain to prevent cross-split domain leakage
+  domain_column: "Domain"
 
 models:
   logistic_regression:
@@ -34,6 +36,17 @@ models:
   random_forest:
     n_estimators: 100
     n_jobs: -1
+
+url_model:
+  primary: "char_ngram_lr"        # Character n-gram TF-IDF + Calibrated Logistic Regression
+  max_features: 20000
+  ngram_range: [3, 5]
+  calibration_method: "sigmoid"
+  default_threshold: 0.50
+  threshold_low: 0.30             # Below this: Likely legitimate
+  threshold_high: 0.70            # Above this: Likely phishing (in between: Suspicious / uncertain)
+  low_fpr_threshold: 0.75
+  high_recall_threshold: 0.25
 
 feature_selection:
   # Random Forest impurity importance computed on TRAINING data only.
@@ -50,6 +63,9 @@ timing:
 
 explainability:
   shap_sample_size: 2000   # test rows used for the SHAP summary
+
+external_validation:
+  csv_path: "data/external_validation_urls.csv"
 
 paths:
   models_dir: "models"

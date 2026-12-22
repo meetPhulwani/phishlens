@@ -49,11 +49,28 @@ def plot_confusion_matrices(results: list[dict], figures_dir: Path) -> Path:
         cm = np.array(r["metrics"]["confusion_matrix"])
         sns.heatmap(cm, annot=True, fmt=",d", cmap="Blues", cbar=False, ax=ax,
                     xticklabels=CLASS_NAMES, yticklabels=CLASS_NAMES)
-        ax.set_title(f"{r['model_pretty']}\n({r['feature_set']} features)", fontsize=10)
+        ax.set_title(f"{r['model_pretty']}\n({r['feature_set']})", fontsize=10)
         ax.set_xlabel("Predicted")
         ax.set_ylabel("True")
     fig.suptitle("Confusion matrices (test set)", y=1.0)
     return _save(fig, figures_dir, "confusion_matrices.png")
+
+
+def plot_precision_recall_curves(results: list[dict], figures_dir: Path) -> Path:
+    fig, ax = plt.subplots(figsize=(8, 5))
+    for r in results:
+        pr = r["metrics"].get("pr_curve")
+        if pr and "precision" in pr and "recall" in pr:
+            pr_auc = r["metrics"].get("pr_auc", 0.0)
+            label = f"{r['model_pretty']} ({r['feature_set']}) PR-AUC={pr_auc:.4f}"
+            ax.plot(pr["recall"], pr["precision"], label=label, lw=1.8)
+    ax.set_xlabel("Recall (Phishing)")
+    ax.set_ylabel("Precision (Phishing)")
+    ax.set_title("Precision-Recall Curves (Test Set)")
+    ax.set_xlim([0.0, 1.05])
+    ax.set_ylim([0.0, 1.05])
+    ax.legend(loc="lower left", fontsize=8)
+    return _save(fig, figures_dir, "precision_recall_curves.png")
 
 
 def plot_metric_comparison(table: pd.DataFrame, figures_dir: Path) -> Path:

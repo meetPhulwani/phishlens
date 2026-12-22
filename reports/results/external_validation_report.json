@@ -1,0 +1,2411 @@
+{
+  "dataset_size": 70,
+  "char_ngram_model": {
+    "total_records": 70,
+    "accuracy": 0.4714285714285714,
+    "precision": 0.44776119402985076,
+    "recall": 1.0,
+    "f1": 0.6185567010309279,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "fpr": 0.925,
+    "fnr": 0.0,
+    "confusion_matrix": [
+      [
+        3,
+        37
+      ],
+      [
+        0,
+        30
+      ]
+    ],
+    "true_negatives": 3,
+    "false_positives": 37,
+    "false_negatives": 0,
+    "true_positives": 30,
+    "tier_distribution": {
+      "likely_phishing": 67,
+      "likely_legitimate": 3
+    },
+    "results_by_category": {
+      "legitimate_subdomain": {
+        "total": 3,
+        "accuracy": 0.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 3
+        }
+      },
+      "legitimate_with_fragment": {
+        "total": 2,
+        "accuracy": 0.0,
+        "mean_proba_phishing": 0.9968,
+        "tier_counts": {
+          "likely_phishing": 2
+        }
+      },
+      "legitimate_with_path": {
+        "total": 19,
+        "accuracy": 0.0,
+        "mean_proba_phishing": 0.9865,
+        "tier_counts": {
+          "likely_phishing": 19
+        }
+      },
+      "legitimate_with_query": {
+        "total": 2,
+        "accuracy": 0.0,
+        "mean_proba_phishing": 0.9511,
+        "tier_counts": {
+          "likely_phishing": 2
+        }
+      },
+      "phishing_brand_impersonation": {
+        "total": 7,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 7
+        }
+      },
+      "phishing_credential_harvester": {
+        "total": 1,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 1
+        }
+      },
+      "phishing_crypto_scam": {
+        "total": 3,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 3
+        }
+      },
+      "phishing_encoded_redirect": {
+        "total": 1,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 1
+        }
+      },
+      "phishing_homoglyph": {
+        "total": 1,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 1
+        }
+      },
+      "phishing_ip_host": {
+        "total": 1,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 1
+        }
+      },
+      "phishing_ip_port_fragment": {
+        "total": 1,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 1
+        }
+      },
+      "phishing_punycode": {
+        "total": 3,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 3
+        }
+      },
+      "phishing_subdomain_spoof": {
+        "total": 7,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 7
+        }
+      },
+      "phishing_suspicious_tld": {
+        "total": 5,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 5
+        }
+      },
+      "top_legitimate_root": {
+        "total": 14,
+        "accuracy": 0.2143,
+        "mean_proba_phishing": 0.7627,
+        "tier_counts": {
+          "likely_phishing": 11,
+          "likely_legitimate": 3
+        }
+      }
+    },
+    "results_by_domain": {
+      "10.0.0.1": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "192.168.1.1": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "account-update-netflix.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "accounts-verification.link": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "amazon-account-billing-verification.club": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "amazon.com": {
+        "total": 3,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9942
+      },
+      "apple.com": {
+        "total": 2,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9975
+      },
+      "att-yahoo-mail-login.net": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "azure.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9999
+      },
+      "bankofamerica.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 0,
+        "mean_proba": 0.0031
+      },
+      "bbc.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9999
+      },
+      "chase-security-alert.online": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "chase.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9908
+      },
+      "cloudflare.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9999
+      },
+      "cnn.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "coinbase-auth-recovery.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "customer-verification-portal.xyz": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "dhl-package-tracking-fee.top": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "domain.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "dropbox.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "example.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9977
+      },
+      "free-crypto-giveaway-elon.xyz": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "github.com": {
+        "total": 4,
+        "accuracy": 0.25,
+        "y_true": 0,
+        "mean_proba": 0.7493
+      },
+      "google.com": {
+        "total": 4,
+        "accuracy": 0.25,
+        "y_true": 0,
+        "mean_proba": 0.7188
+      },
+      "google.com-support-account.me": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "instagram-help-copyright-infringement.cf": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "linkedin.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "login-apple-verify.com": {
+        "total": 2,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "medium.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9998
+      },
+      "metamask-io-wallet-sync.network": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "microsoft.com": {
+        "total": 2,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9707
+      },
+      "mozilla.org": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9996
+      },
+      "netflix.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "nytimes.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.8285
+      },
+      "openai.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9772
+      },
+      "paypal.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9938
+      },
+      "pypi.org": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9936
+      },
+      "python.org": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9999
+      },
+      "reddit.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9999
+      },
+      "secure-login-wellsfargo.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "secure-web.org": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "security-check.info": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "stackoverflow.com": {
+        "total": 2,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9969
+      },
+      "steamcommunity-trade-offer.link": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "update.co.vu": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "update.info": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "usps-redelivery-confirm.bid": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "verify-account.top": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "web.app": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "wellsfargo.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.7601
+      },
+      "wikipedia.org": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9947
+      },
+      "wordpress.org": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9982
+      },
+      "xn--appl-43d.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "xn--gogle-pra.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "xn--paypa-h1a.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "ycombinator.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "zoom.us": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 0.9964
+      },
+      "\u0430\u0440\u0440\u04cf\u0435.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      }
+    },
+    "detailed_predictions": [
+      {
+        "url": "https://github.com",
+        "domain": "github.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.9857580029761946,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://www.github.com",
+        "domain": "github.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.011696171478835537,
+        "y_pred": 0,
+        "tier": "likely_legitimate",
+        "is_correct_binary": true
+      },
+      {
+        "url": "https://www.google.com",
+        "domain": "google.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.0015769097466190529,
+        "y_pred": 0,
+        "tier": "likely_legitimate",
+        "is_correct_binary": true
+      },
+      {
+        "url": "https://www.google.com/",
+        "domain": "google.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.971212086807992,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://openai.com",
+        "domain": "openai.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.9772458205236841,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://example.com",
+        "domain": "example.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.9976822820045749,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://stackoverflow.com",
+        "domain": "stackoverflow.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.9941010239029239,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://microsoft.com",
+        "domain": "microsoft.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.9962287947235136,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://www.microsoft.com/en-us",
+        "domain": "microsoft.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.9451450808171306,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://amazon.com",
+        "domain": "amazon.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.9981188458431715,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://www.amazon.com/dp/B08N5WRWNW",
+        "domain": "amazon.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.9844567952156278,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://apple.com",
+        "domain": "apple.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.9970719171635253,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://www.apple.com/iphone/",
+        "domain": "apple.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.9979841807919216,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Phishing",
+        "domain": "wikipedia.org",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.9946957140328161,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://docs.python.org/3/library/urllib.parse.html",
+        "domain": "python.org",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.9998677104576963,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=25000000",
+        "domain": "ycombinator.com",
+        "category": "legitimate_with_query",
+        "y_true": 0,
+        "proba_phishing": 0.9999510423874676,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://cloudflare.com/learning/access-management/what-is-trust/",
+        "domain": "cloudflare.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.9999480009509059,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://pypi.org/project/scikit-learn/#history",
+        "domain": "pypi.org",
+        "category": "legitimate_with_fragment",
+        "y_true": 0,
+        "proba_phishing": 0.9935857387163943,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "domain": "mozilla.org",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.999621553605582,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://github.com/torvalds/linux/blob/master/README.md",
+        "domain": "github.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.9999569539498067,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://www.google.com/search?q=machine+learning+evaluation",
+        "domain": "google.com",
+        "category": "legitimate_with_query",
+        "y_true": 0,
+        "proba_phishing": 0.9022406641863289,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://stackoverflow.com/questions/11227809/why-is-processing-a-sorted-array-faster-than-processing-an-unsorted-array",
+        "domain": "stackoverflow.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.9996920171420033,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://reddit.com/r/MachineLearning/comments/12345/discussion/",
+        "domain": "reddit.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.9998990750122436,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://medium.com/@user/understanding-roc-curves-98765",
+        "domain": "medium.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.999798138560999,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://bbc.com/news/world-us-canada",
+        "domain": "bbc.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.9999162288145974,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://cnn.com/world",
+        "domain": "cnn.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.9999789916350075,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://www.nytimes.com/section/technology",
+        "domain": "nytimes.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.828511231904497,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://linkedin.com/in/williamhgates",
+        "domain": "linkedin.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.9999874650134558,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://support.google.com/accounts/answer/185839",
+        "domain": "google.com",
+        "category": "legitimate_subdomain",
+        "y_true": 0,
+        "proba_phishing": 0.9999845176398704,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://help.github.com/en/articles/about-pull-requests",
+        "domain": "github.com",
+        "category": "legitimate_subdomain",
+        "y_true": 0,
+        "proba_phishing": 0.9999703478901433,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://portal.azure.com/#home",
+        "domain": "azure.com",
+        "category": "legitimate_with_fragment",
+        "y_true": 0,
+        "proba_phishing": 0.9999297066648053,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://aws.amazon.com/console/",
+        "domain": "amazon.com",
+        "category": "legitimate_subdomain",
+        "y_true": 0,
+        "proba_phishing": 0.9999973771103589,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://chase.com",
+        "domain": "chase.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.9907781596059541,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://www.bankofamerica.com",
+        "domain": "bankofamerica.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.003088605280823641,
+        "y_pred": 0,
+        "tier": "likely_legitimate",
+        "is_correct_binary": true
+      },
+      {
+        "url": "https://wellsfargo.com",
+        "domain": "wellsfargo.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.7600603404732514,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://paypal.com",
+        "domain": "paypal.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.993797155671459,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://netflix.com/browse",
+        "domain": "netflix.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.999987886963163,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://zoom.us/join",
+        "domain": "zoom.us",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.9964099255638822,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://dropbox.com/login",
+        "domain": "dropbox.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.9999965576120156,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://wordpress.org/plugins/browse/popular/",
+        "domain": "wordpress.org",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 0.9981719973114821,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "http://login-apple-verify.com",
+        "domain": "login-apple-verify.com",
+        "category": "phishing_brand_impersonation",
+        "y_true": 1,
+        "proba_phishing": 0.999999992017906,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://www.login-apple-verify.com",
+        "domain": "login-apple-verify.com",
+        "category": "phishing_brand_impersonation",
+        "y_true": 1,
+        "proba_phishing": 0.9999976944271586,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://verify-paypal-account.update.info/login.php",
+        "domain": "update.info",
+        "category": "phishing_subdomain_spoof",
+        "y_true": 1,
+        "proba_phishing": 0.9999999976141322,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://secure-login-wellsfargo.com",
+        "domain": "secure-login-wellsfargo.com",
+        "category": "phishing_brand_impersonation",
+        "y_true": 1,
+        "proba_phishing": 0.9999999738173049,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://bankofamerica.com-login-verify.secure-web.org/auth",
+        "domain": "secure-web.org",
+        "category": "phishing_subdomain_spoof",
+        "y_true": 1,
+        "proba_phishing": 0.9999999497216775,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://account-update-netflix.com/signin?ref=mail",
+        "domain": "account-update-netflix.com",
+        "category": "phishing_brand_impersonation",
+        "y_true": 1,
+        "proba_phishing": 0.9999999974039327,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://signin-google.verify-account.top/",
+        "domain": "verify-account.top",
+        "category": "phishing_suspicious_tld",
+        "y_true": 1,
+        "proba_phishing": 0.9999999995366351,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://chase-security-alert.online/authenticate",
+        "domain": "chase-security-alert.online",
+        "category": "phishing_suspicious_tld",
+        "y_true": 1,
+        "proba_phishing": 0.999999772033361,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://microsoft-onedrive-share.web.app/auth",
+        "domain": "web.app",
+        "category": "phishing_brand_impersonation",
+        "y_true": 1,
+        "proba_phishing": 0.9999999896729467,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://amazon-account-billing-verification.club/",
+        "domain": "amazon-account-billing-verification.club",
+        "category": "phishing_suspicious_tld",
+        "y_true": 1,
+        "proba_phishing": 0.9999998024015285,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://192.168.1.1/banking/login",
+        "domain": "192.168.1.1",
+        "category": "phishing_ip_host",
+        "y_true": 1,
+        "proba_phishing": 0.9999999977325079,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://10.0.0.1:8080/bank#login",
+        "domain": "10.0.0.1",
+        "category": "phishing_ip_port_fragment",
+        "y_true": 1,
+        "proba_phishing": 0.9999999998949903,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://sub.domain.com/%20admin/login?next=//malicious.com",
+        "domain": "domain.com",
+        "category": "phishing_encoded_redirect",
+        "y_true": 1,
+        "proba_phishing": 0.9999999931292539,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://xn--gogle-pra.com",
+        "domain": "xn--gogle-pra.com",
+        "category": "phishing_punycode",
+        "y_true": 1,
+        "proba_phishing": 0.999999990409867,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://xn--appl-43d.com",
+        "domain": "xn--appl-43d.com",
+        "category": "phishing_punycode",
+        "y_true": 1,
+        "proba_phishing": 0.999999998813812,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://\u0430\u0440\u0440\u04cf\u0435.com",
+        "domain": "\u0430\u0440\u0440\u04cf\u0435.com",
+        "category": "phishing_homoglyph",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://xn--paypa-h1a.com/login",
+        "domain": "xn--paypa-h1a.com",
+        "category": "phishing_punycode",
+        "y_true": 1,
+        "proba_phishing": 0.9999999999430912,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://paypal.com.customer-verification-portal.xyz/cgi-bin/webscr",
+        "domain": "customer-verification-portal.xyz",
+        "category": "phishing_subdomain_spoof",
+        "y_true": 1,
+        "proba_phishing": 0.9999999398990159,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://amazon.com.security-check.info/update",
+        "domain": "security-check.info",
+        "category": "phishing_subdomain_spoof",
+        "y_true": 1,
+        "proba_phishing": 0.9999999547913437,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://google.com-support-account.me/signin",
+        "domain": "google.com-support-account.me",
+        "category": "phishing_subdomain_spoof",
+        "y_true": 1,
+        "proba_phishing": 0.9999999779215606,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://wellsfargo.com.update.co.vu/",
+        "domain": "update.co.vu",
+        "category": "phishing_subdomain_spoof",
+        "y_true": 1,
+        "proba_phishing": 0.999999960506357,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://free-crypto-giveaway-elon.xyz/claim",
+        "domain": "free-crypto-giveaway-elon.xyz",
+        "category": "phishing_crypto_scam",
+        "y_true": 1,
+        "proba_phishing": 0.9999999933976925,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://metamask-io-wallet-sync.network/restore",
+        "domain": "metamask-io-wallet-sync.network",
+        "category": "phishing_crypto_scam",
+        "y_true": 1,
+        "proba_phishing": 0.9999998411745027,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://coinbase-auth-recovery.com/login",
+        "domain": "coinbase-auth-recovery.com",
+        "category": "phishing_crypto_scam",
+        "y_true": 1,
+        "proba_phishing": 0.9999999982400721,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://steamcommunity-trade-offer.link/trade/12345",
+        "domain": "steamcommunity-trade-offer.link",
+        "category": "phishing_credential_harvester",
+        "y_true": 1,
+        "proba_phishing": 0.999999955621416,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://dhl-package-tracking-fee.top/delivery",
+        "domain": "dhl-package-tracking-fee.top",
+        "category": "phishing_suspicious_tld",
+        "y_true": 1,
+        "proba_phishing": 0.9999999943250492,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://usps-redelivery-confirm.bid/tracking",
+        "domain": "usps-redelivery-confirm.bid",
+        "category": "phishing_suspicious_tld",
+        "y_true": 1,
+        "proba_phishing": 0.9999999223246124,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://att-yahoo-mail-login.net/webmail/",
+        "domain": "att-yahoo-mail-login.net",
+        "category": "phishing_brand_impersonation",
+        "y_true": 1,
+        "proba_phishing": 0.9999999978990735,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://secure-login.chase.com.accounts-verification.link/index.html",
+        "domain": "accounts-verification.link",
+        "category": "phishing_subdomain_spoof",
+        "y_true": 1,
+        "proba_phishing": 0.9999999937050886,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://instagram-help-copyright-infringement.cf/review",
+        "domain": "instagram-help-copyright-infringement.cf",
+        "category": "phishing_brand_impersonation",
+        "y_true": 1,
+        "proba_phishing": 0.9999994847824029,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      }
+    ]
+  },
+  "lexical_rf_model": {
+    "total_records": 70,
+    "accuracy": 0.4714285714285714,
+    "precision": 0.44776119402985076,
+    "recall": 1.0,
+    "f1": 0.6185567010309279,
+    "roc_auc": 0.5220833333333332,
+    "pr_auc": 0.4396728478818031,
+    "fpr": 0.925,
+    "fnr": 0.0,
+    "confusion_matrix": [
+      [
+        3,
+        37
+      ],
+      [
+        0,
+        30
+      ]
+    ],
+    "true_negatives": 3,
+    "false_positives": 37,
+    "false_negatives": 0,
+    "true_positives": 30,
+    "tier_distribution": {
+      "likely_phishing": 67,
+      "likely_legitimate": 3
+    },
+    "results_by_category": {
+      "legitimate_subdomain": {
+        "total": 3,
+        "accuracy": 0.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 3
+        }
+      },
+      "legitimate_with_fragment": {
+        "total": 2,
+        "accuracy": 0.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 2
+        }
+      },
+      "legitimate_with_path": {
+        "total": 19,
+        "accuracy": 0.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 19
+        }
+      },
+      "legitimate_with_query": {
+        "total": 2,
+        "accuracy": 0.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 2
+        }
+      },
+      "phishing_brand_impersonation": {
+        "total": 7,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 7
+        }
+      },
+      "phishing_credential_harvester": {
+        "total": 1,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 1
+        }
+      },
+      "phishing_crypto_scam": {
+        "total": 3,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 3
+        }
+      },
+      "phishing_encoded_redirect": {
+        "total": 1,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 1
+        }
+      },
+      "phishing_homoglyph": {
+        "total": 1,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 1
+        }
+      },
+      "phishing_ip_host": {
+        "total": 1,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 1
+        }
+      },
+      "phishing_ip_port_fragment": {
+        "total": 1,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 1
+        }
+      },
+      "phishing_punycode": {
+        "total": 3,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 3
+        }
+      },
+      "phishing_subdomain_spoof": {
+        "total": 7,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 0.9986,
+        "tier_counts": {
+          "likely_phishing": 7
+        }
+      },
+      "phishing_suspicious_tld": {
+        "total": 5,
+        "accuracy": 1.0,
+        "mean_proba_phishing": 1.0,
+        "tier_counts": {
+          "likely_phishing": 5
+        }
+      },
+      "top_legitimate_root": {
+        "total": 14,
+        "accuracy": 0.2143,
+        "mean_proba_phishing": 0.786,
+        "tier_counts": {
+          "likely_phishing": 11,
+          "likely_legitimate": 3
+        }
+      }
+    },
+    "results_by_domain": {
+      "10.0.0.1": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "192.168.1.1": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "account-update-netflix.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "accounts-verification.link": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "amazon-account-billing-verification.club": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "amazon.com": {
+        "total": 3,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "apple.com": {
+        "total": 2,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "att-yahoo-mail-login.net": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "azure.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "bankofamerica.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 0,
+        "mean_proba": 0.0034
+      },
+      "bbc.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "chase-security-alert.online": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "chase.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "cloudflare.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "cnn.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "coinbase-auth-recovery.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "customer-verification-portal.xyz": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "dhl-package-tracking-fee.top": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "domain.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "dropbox.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "example.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "free-crypto-giveaway-elon.xyz": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "github.com": {
+        "total": 4,
+        "accuracy": 0.25,
+        "y_true": 0,
+        "mean_proba": 0.75
+      },
+      "google.com": {
+        "total": 4,
+        "accuracy": 0.25,
+        "y_true": 0,
+        "mean_proba": 0.75
+      },
+      "google.com-support-account.me": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "instagram-help-copyright-infringement.cf": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "linkedin.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "login-apple-verify.com": {
+        "total": 2,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "medium.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "metamask-io-wallet-sync.network": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "microsoft.com": {
+        "total": 2,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "mozilla.org": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "netflix.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "nytimes.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "openai.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "paypal.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "pypi.org": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "python.org": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "reddit.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "secure-login-wellsfargo.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "secure-web.org": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "security-check.info": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "stackoverflow.com": {
+        "total": 2,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "steamcommunity-trade-offer.link": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "update.co.vu": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 0.99
+      },
+      "update.info": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "usps-redelivery-confirm.bid": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "verify-account.top": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "web.app": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "wellsfargo.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "wikipedia.org": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "wordpress.org": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "xn--appl-43d.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "xn--gogle-pra.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "xn--paypa-h1a.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      },
+      "ycombinator.com": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "zoom.us": {
+        "total": 1,
+        "accuracy": 0.0,
+        "y_true": 0,
+        "mean_proba": 1.0
+      },
+      "\u0430\u0440\u0440\u04cf\u0435.com": {
+        "total": 1,
+        "accuracy": 1.0,
+        "y_true": 1,
+        "mean_proba": 1.0
+      }
+    },
+    "detailed_predictions": [
+      {
+        "url": "https://github.com",
+        "domain": "github.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://www.github.com",
+        "domain": "github.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.0,
+        "y_pred": 0,
+        "tier": "likely_legitimate",
+        "is_correct_binary": true
+      },
+      {
+        "url": "https://www.google.com",
+        "domain": "google.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.0,
+        "y_pred": 0,
+        "tier": "likely_legitimate",
+        "is_correct_binary": true
+      },
+      {
+        "url": "https://www.google.com/",
+        "domain": "google.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://openai.com",
+        "domain": "openai.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://example.com",
+        "domain": "example.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://stackoverflow.com",
+        "domain": "stackoverflow.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://microsoft.com",
+        "domain": "microsoft.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://www.microsoft.com/en-us",
+        "domain": "microsoft.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://amazon.com",
+        "domain": "amazon.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://www.amazon.com/dp/B08N5WRWNW",
+        "domain": "amazon.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://apple.com",
+        "domain": "apple.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://www.apple.com/iphone/",
+        "domain": "apple.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Phishing",
+        "domain": "wikipedia.org",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://docs.python.org/3/library/urllib.parse.html",
+        "domain": "python.org",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=25000000",
+        "domain": "ycombinator.com",
+        "category": "legitimate_with_query",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://cloudflare.com/learning/access-management/what-is-trust/",
+        "domain": "cloudflare.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://pypi.org/project/scikit-learn/#history",
+        "domain": "pypi.org",
+        "category": "legitimate_with_fragment",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "domain": "mozilla.org",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://github.com/torvalds/linux/blob/master/README.md",
+        "domain": "github.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://www.google.com/search?q=machine+learning+evaluation",
+        "domain": "google.com",
+        "category": "legitimate_with_query",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://stackoverflow.com/questions/11227809/why-is-processing-a-sorted-array-faster-than-processing-an-unsorted-array",
+        "domain": "stackoverflow.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://reddit.com/r/MachineLearning/comments/12345/discussion/",
+        "domain": "reddit.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://medium.com/@user/understanding-roc-curves-98765",
+        "domain": "medium.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://bbc.com/news/world-us-canada",
+        "domain": "bbc.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://cnn.com/world",
+        "domain": "cnn.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://www.nytimes.com/section/technology",
+        "domain": "nytimes.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://linkedin.com/in/williamhgates",
+        "domain": "linkedin.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://support.google.com/accounts/answer/185839",
+        "domain": "google.com",
+        "category": "legitimate_subdomain",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://help.github.com/en/articles/about-pull-requests",
+        "domain": "github.com",
+        "category": "legitimate_subdomain",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://portal.azure.com/#home",
+        "domain": "azure.com",
+        "category": "legitimate_with_fragment",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://aws.amazon.com/console/",
+        "domain": "amazon.com",
+        "category": "legitimate_subdomain",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://chase.com",
+        "domain": "chase.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://www.bankofamerica.com",
+        "domain": "bankofamerica.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 0.003449667551022918,
+        "y_pred": 0,
+        "tier": "likely_legitimate",
+        "is_correct_binary": true
+      },
+      {
+        "url": "https://wellsfargo.com",
+        "domain": "wellsfargo.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://paypal.com",
+        "domain": "paypal.com",
+        "category": "top_legitimate_root",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://netflix.com/browse",
+        "domain": "netflix.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://zoom.us/join",
+        "domain": "zoom.us",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://dropbox.com/login",
+        "domain": "dropbox.com",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "https://wordpress.org/plugins/browse/popular/",
+        "domain": "wordpress.org",
+        "category": "legitimate_with_path",
+        "y_true": 0,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": false
+      },
+      {
+        "url": "http://login-apple-verify.com",
+        "domain": "login-apple-verify.com",
+        "category": "phishing_brand_impersonation",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://www.login-apple-verify.com",
+        "domain": "login-apple-verify.com",
+        "category": "phishing_brand_impersonation",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://verify-paypal-account.update.info/login.php",
+        "domain": "update.info",
+        "category": "phishing_subdomain_spoof",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://secure-login-wellsfargo.com",
+        "domain": "secure-login-wellsfargo.com",
+        "category": "phishing_brand_impersonation",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://bankofamerica.com-login-verify.secure-web.org/auth",
+        "domain": "secure-web.org",
+        "category": "phishing_subdomain_spoof",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://account-update-netflix.com/signin?ref=mail",
+        "domain": "account-update-netflix.com",
+        "category": "phishing_brand_impersonation",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://signin-google.verify-account.top/",
+        "domain": "verify-account.top",
+        "category": "phishing_suspicious_tld",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://chase-security-alert.online/authenticate",
+        "domain": "chase-security-alert.online",
+        "category": "phishing_suspicious_tld",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://microsoft-onedrive-share.web.app/auth",
+        "domain": "web.app",
+        "category": "phishing_brand_impersonation",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://amazon-account-billing-verification.club/",
+        "domain": "amazon-account-billing-verification.club",
+        "category": "phishing_suspicious_tld",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://192.168.1.1/banking/login",
+        "domain": "192.168.1.1",
+        "category": "phishing_ip_host",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://10.0.0.1:8080/bank#login",
+        "domain": "10.0.0.1",
+        "category": "phishing_ip_port_fragment",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://sub.domain.com/%20admin/login?next=//malicious.com",
+        "domain": "domain.com",
+        "category": "phishing_encoded_redirect",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://xn--gogle-pra.com",
+        "domain": "xn--gogle-pra.com",
+        "category": "phishing_punycode",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://xn--appl-43d.com",
+        "domain": "xn--appl-43d.com",
+        "category": "phishing_punycode",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://\u0430\u0440\u0440\u04cf\u0435.com",
+        "domain": "\u0430\u0440\u0440\u04cf\u0435.com",
+        "category": "phishing_homoglyph",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://xn--paypa-h1a.com/login",
+        "domain": "xn--paypa-h1a.com",
+        "category": "phishing_punycode",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://paypal.com.customer-verification-portal.xyz/cgi-bin/webscr",
+        "domain": "customer-verification-portal.xyz",
+        "category": "phishing_subdomain_spoof",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://amazon.com.security-check.info/update",
+        "domain": "security-check.info",
+        "category": "phishing_subdomain_spoof",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://google.com-support-account.me/signin",
+        "domain": "google.com-support-account.me",
+        "category": "phishing_subdomain_spoof",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://wellsfargo.com.update.co.vu/",
+        "domain": "update.co.vu",
+        "category": "phishing_subdomain_spoof",
+        "y_true": 1,
+        "proba_phishing": 0.99,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://free-crypto-giveaway-elon.xyz/claim",
+        "domain": "free-crypto-giveaway-elon.xyz",
+        "category": "phishing_crypto_scam",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://metamask-io-wallet-sync.network/restore",
+        "domain": "metamask-io-wallet-sync.network",
+        "category": "phishing_crypto_scam",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://coinbase-auth-recovery.com/login",
+        "domain": "coinbase-auth-recovery.com",
+        "category": "phishing_crypto_scam",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://steamcommunity-trade-offer.link/trade/12345",
+        "domain": "steamcommunity-trade-offer.link",
+        "category": "phishing_credential_harvester",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://dhl-package-tracking-fee.top/delivery",
+        "domain": "dhl-package-tracking-fee.top",
+        "category": "phishing_suspicious_tld",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://usps-redelivery-confirm.bid/tracking",
+        "domain": "usps-redelivery-confirm.bid",
+        "category": "phishing_suspicious_tld",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://att-yahoo-mail-login.net/webmail/",
+        "domain": "att-yahoo-mail-login.net",
+        "category": "phishing_brand_impersonation",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://secure-login.chase.com.accounts-verification.link/index.html",
+        "domain": "accounts-verification.link",
+        "category": "phishing_subdomain_spoof",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      },
+      {
+        "url": "http://instagram-help-copyright-infringement.cf/review",
+        "domain": "instagram-help-copyright-infringement.cf",
+        "category": "phishing_brand_impersonation",
+        "y_true": 1,
+        "proba_phishing": 1.0,
+        "y_pred": 1,
+        "tier": "likely_phishing",
+        "is_correct_binary": true
+      }
+    ]
+  }
+}

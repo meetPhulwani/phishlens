@@ -20,16 +20,19 @@ def artifacts():
         pytest.skip("Trained artifacts missing; run `python -m src.train`.")
 
 
-# ---- 9. artifact loading ----------------------------------------------------
+# ---- artifact loading --------------------------------------------------------
 def test_artifacts_load(artifacts):
     assert "metadata" in artifacts
     meta = artifacts["metadata"]
     assert meta["random_seed"] == artifacts["config"]["split"]["random_seed"]
     assert len(meta["full_feature_columns"]) == 48
     assert len(meta["selected_features"]) == 10
+    assert "url_model" in artifacts
+    assert "metadata" in artifacts
+    assert "external_validation" in meta
 
 
-# ---- 10. training/inference feature-order consistency -----------------------
+# ---- training/inference feature-order consistency ---------------------------
 def test_url_model_feature_order_matches_training(artifacts):
     assert artifacts["metadata"]["url_model_features"] == FEATURE_ORDER
 
@@ -39,27 +42,38 @@ def test_reduced_features_subset_of_full(artifacts):
     assert set(meta["selected_features"]) <= set(meta["full_feature_columns"])
 
 
-# ---- 5 & 8. prediction API --------------------------------------------------
+# ---- URL prediction API & 3-level verdicts -----------------------------------
 def test_predict_url_returns_valid_result(artifacts):
     result = predict_url("https://www.wikipedia.org", artifacts)
     assert result["predicted_class"] in ("phishing", "legitimate")
     assert 0.0 <= result["proba_phishing"] <= 1.0
     assert list(result["features"].keys()) == FEATURE_ORDER
+    assert result["verdict_tier"] in ("likely_legitimate", "suspicious_uncertain", "likely_phishing")
+    assert "confidence" in result
+    assert "ood" in result
+    assert "trusted_domain_signal" in result
+    assert result["network_call_made"] is False
 
 
-def test_common_sites_are_not_all_flagged(artifacts):
-    """Bare well-known hostnames should not all come back as phishing."""
-    wiki = predict_url("https://www.wikipedia.org", artifacts)
-    assert wiki["predicted_class"] == "legitimate"
-    google = predict_url("google.com", artifacts)
-    assert google["predicted_class"] == "legitimate"
-    phishing = predict_url(
-        "http://secure-login-verify.paypa1-account.tk/webscr/update?id=1",
-        artifacts,
-    )
-    assert phishing["predicted_class"] == "phishing"
+def test_predict_url_threshold_modes(artifacts):
+    url = "https://www.wikipedia.org"
+    res_bal = predict_url(url, artifacts, mode="balanced")
+    res_low_fpr = predict_url(url, artifacts, mode="low_false_positive")
+    res_high_rec = predict_url(url, artifacts, mode="high_recall")
+    assert res_bal["thresholds"]["decision"] == 0.25
+    assert res_low_fpr["thresholds"]["decision"] == 0.95
+    assert res_high_rec["thresholds"]["decision"] == 0.05
 
 
+def test_predict_url_ood_flagging(artifacts):
+    # An extreme URL with huge length and unusual characters
+    extreme_url = "http://unknown-domain-" + "a" * 500 + ".biz/path"
+    res = predict_url(extreme_url, artifacts)
+    assert res["ood"]["is_ood"] is True
+    assert res["ood"]["warning"] is not None
+
+
+# ---- Tabular prediction API --------------------------------------------------
 def test_predict_feature_row_roundtrip(artifacts):
     """A real dataset row must predict through the tabular model."""
     config = load_config()

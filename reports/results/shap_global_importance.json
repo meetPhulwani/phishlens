@@ -1,0 +1,12 @@
+{
+  "LineOfCode": 0.10753,
+  "NoOfExternalRef": 0.09462,
+  "NoOfSelfRef": 0.08241,
+  "NoOfOtherSpecialCharsInURL": 0.05866,
+  "NoOfImage": 0.05369,
+  "IsHTTPS": 0.04728,
+  "NoOfJS": 0.02912,
+  "HasSocialNet": 0.02814,
+  "HasCopyrightInfo": 0.01212,
+  "NoOfCSS": 0.01102
+}

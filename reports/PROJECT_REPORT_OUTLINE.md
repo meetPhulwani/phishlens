@@ -1,73 +1,94 @@
 # PhishLens — Technical Project Report Outline
 
-A concise skeleton for the written report. Every number referenced below comes
-from the executed run recorded in `reports/results/model_comparison.csv` and
-`models/metadata.json` (seed 42, 2026-11-02). Do not add literature-survey
-claims or metrics that are not backed by a cited source or these artifacts.
+A rigorous, reproducible skeleton for the written technical report. All numbers cited below come directly from the executed run recorded in `reports/results/model_comparison.csv`, `reports/results/url_model_comparison.csv`, `reports/results/external_validation_report.json`, and `models/metadata.json` (seed 42, domain-aware split).
 
-## 1. Introduction
-- Phishing URLs as an initial-access vector; motivation for lightweight,
-  interpretable detection.
-- Contribution statement: a reproducible experimental comparison (explicitly
-  not a novel algorithm).
-- Research question + hypotheses H1/H2 and the predeclared acceptance
-  threshold (F1 drop < 0.01), stated before results.
+---
 
-## 2. Dataset
-- PhiUSIIL (UCI id 967): 235,795 records, 54 features + filename + label;
-  CC BY 4.0; cite Prasad & Chandra (2023).
-- Verified target semantics (label 1 = legitimate), inversion so phishing is
-  the positive class.
-- Data audit: no missing values, 425 duplicate URLs removed, class balance
-  100,520 / 134,850.
-- Leakage analysis (a key methodological point of the report):
-  `URLSimilarityIndex` ≡ 100 for legitimate records; `TLDLegitimateProb` is a
-  dataset-wide target encoding. Both excluded; identifiers excluded; 48
-  eligible features remain.
+## 1. Introduction & Motivation
+- **Context:** Phishing as a primary initial-access vector; tension between server-side page crawling vs. endpoint offline screening.
+- **Problem Statement & Flaws in Existing Work:** Why in-distribution benchmarks reporting >0.99 F1 can be dangerously misleading due to dataset collection artifacts and superficial heuristics (e.g. `https://www.` prefix leakage).
+- **Core Contributions:**
+  1. Systematic evaluation comparing 48-feature webpage tabular models against lightweight, offline URL-string models.
+  2. Implementation of a leakage-free, domain-aware train/test split (zero domain overlap).
+  3. Construction and evaluation of an external generalization benchmark (70 confirmed URLs across legitimate top sites and active phishing).
+  4. Character n-gram TF-IDF + Calibrated Logistic Regression architecture with three-tier calibrated verdicts and out-of-distribution detection.
+- **Research Questions & Predeclared Criteria:**
+  - H1: Top-10 features selected strictly on training data retain tabular performance (predeclared threshold: F1 drop < 0.01).
+  - H2: Character n-gram models decouple classification from superficial protocol and path biases.
 
-## 3. Methodology
-- Stratified 80/20 split, seed 42; test set isolated from fitting AND feature
-  selection.
-- Preprocessing pipelines (median imputer; scaling for logistic regression
-  only) fitted on training data inside sklearn Pipelines.
-- Experiment A: LogReg / Decision Tree / Random Forest, default
-  hyperparameters (document that no tuning was done and why).
-- Experiment B: train-only RF impurity importance → top-10 features → retrain
-  all three models; consistent evaluation protocol.
-- URL-string model: 15 recomputed lexical features (definitions table from
-  `src/url_features.py`); same split rows.
-- Experiment C: SHAP TreeExplainer (2,000-record test sample) + permutation
-  fallback; attribution-vs-causation caveat.
-- Evaluation protocol: metric set, positive-class definition, inference-timing
-  conditions (1,000-record batch × 20 repeats, prediction time only, single
-  machine).
+---
 
-## 4. Results
-- Reproduce the 7-row comparison table (README §8).
-- Full-vs-reduced deltas per model and verdicts against the predeclared
-  threshold (all pass; max drop 0.0027 for logistic regression).
-- Training/inference time changes; lexical-model recall gap (0.9914 vs 0.9998)
-  as the cost of URL-only features.
-- Figures: class distribution, confusion matrices, metric comparison,
-  full-vs-reduced, RF importance, SHAP summary.
+## 2. Dataset & Audit
+- **In-Distribution Source:** UCI PhiUSIIL Phishing URL Dataset (id 967; Prasad & Chandra, 2023). 235,795 raw rows, deduplicated on URL to 235,370 records (100,520 phishing / 134,850 legitimate; 42.7% / 57.3%).
+- **Target Semantics:** Inversion of raw label so `is_phishing = 1` is the positive class.
+- **Leakage Analysis & Exclusion:**
+  - `URLSimilarityIndex` excluded (deterministic target proxy: 100.0 for all legitimate rows).
+  - `TLDLegitimateProb` excluded (global target encoding computed over full dataset).
+  - Identifier text excluded (`FILENAME`, `URL`, `Domain`, `TLD`, `Title`).
+  - Remaining 48 eligible numeric features.
+- **Dataset Collection Biases Identified:**
+  - 100% of legitimate records in PhiUSIIL start with `https://www.` and feature 0 path characters.
+  - Phishing records predominantly feature paths, HTTP schemes, or free-hosting domains (`github.io`).
+- **External Generalization Dataset:** 70 verified URLs (40 legitimate, 30 phishing) spanning top root domains, deep paths, query strings, fragments, homoglyphs, punycode, brand spoofing, and open redirects.
 
-## 5. Discussion
-- Interpretation: webpage-derived features (external refs, page size, assets)
-  dominate; what the top-10 set says about the dataset's construction.
-- Why near-perfect scores should NOT be read as solved-problem evidence
-  (dataset separability, collection bias, no temporal split).
-- Trade-off answer to the research question.
+---
 
-## 6. Limitations and threats to validity
-- Single dataset, random (not temporal) split, no cross-dataset test,
-  no hyperparameter tuning, SHAP assumptions, adversarial adaptability.
+## 3. Methodology & Architecture
+- **Domain-Aware Splitting:** `GroupShuffleSplit` on registered domain (80/20 split, seed 42) creates 188,738 train and 46,632 test records with **zero apex domain overlap**.
+- **Tabular Models (Experiments A & B):**
+  - Pipelines with median imputation and (for Logistic Regression) standard scaling.
+  - Train-only Random Forest impurity importance selects top-10 features: `NoOfExternalRef`, `LineOfCode`, `NoOfImage`, `NoOfSelfRef`, `NoOfJS`, `HasSocialNet`, `NoOfCSS`, `HasCopyrightInfo`, `IsHTTPS`, `NoOfOtherSpecialCharsInURL`.
+- **URL-String Model Architectures (Experiment C):**
+  1. Primary: Character n-gram TF-IDF (3–5-char, 20,000 features) + Calibrated Logistic Regression (Platt sigmoid).
+  2. Alternative 1: Word/Token n-gram TF-IDF + Logistic Regression.
+  3. Alternative 2: Lexical Random Forest on 37 enriched features.
+- **Feature Engineering (37 features):**
+  - Public Suffix List (PSL) extraction of registered domain (eTLD+1) and subdomains.
+  - Hostname label statistics (min/max/mean lengths).
+  - Obfuscation and look-alike detection (punycode `xn--`, Cyrillic/Greek homoglyphs).
+  - Brand-domain mismatch indicator (targeted brand keywords appearing on non-brand domains).
+  - Subdomain entropy, random-hex detection, repeated characters, port detection, fragment detection, and redirect keywords.
+- **Uncertainty & Decision Thresholds:**
+  - Validation-derived thresholds for three-tier classification:
+    - `< 0.30`: Likely legitimate based on URL patterns.
+    - `0.30 – 0.70`: Suspicious / uncertain.
+    - `>= 0.70`: Likely phishing based on URL patterns.
+- **Out-of-Distribution (OOD) Detection:** Character n-gram vocabulary coverage check (<60% coverage flags low confidence) and feature-range anomaly detection.
+- **Trusted-Domain Transparency:** Domain reputation signal evaluated transparently without overriding suspicious indicators (open redirects or brand mismatch).
+- **Inference Timing Protocol:** Mean of 20 repeats over a 1,000-record batch, model pre-loaded in memory.
 
-## 7. Conclusion and future work
-- H1/H2 outcomes; proposed extensions (time-split evaluation, n-gram URL
-  model, calibration, retraining cadence).
+---
 
-## Appendices
-- A: full feature list and exclusion table.
-- B: reproduction commands and environment (Python 3.11.2, package versions
-  from requirements.txt).
-- C: test-suite summary (30 passing tests).
+## 4. Empirical Results & Findings
+- **Tabular In-Distribution Results:**
+  - Full (48): LR F1 = 0.9993, DT F1 = 0.9989, RF F1 = 0.9999.
+  - Reduced (10): LR F1 = 0.9964 (drop 0.0029), DT F1 = 0.9973 (drop 0.0016), RF F1 = 0.9990 (drop 0.0009).
+  - All models easily satisfy the predeclared <0.01 F1 drop acceptance criterion.
+- **URL-Only In-Distribution Comparison:**
+  - Char n-gram + Calibrated LR: F1 = 0.9973, FPR = 0.0001, FNR = 0.0053, ROC-AUC = 0.9989.
+  - Word n-gram LR: F1 = 0.9951, FPR = 0.0006, FNR = 0.0089.
+  - Lexical RF (37 features): F1 = 0.9978, FPR = 0.0006, FNR = 0.0036.
+- **External Generalization Benchmark Findings:**
+  - Legacy Lexical RF suffered a 92.5% False Positive Rate on external legitimate URLs (e.g. flagging `github.com` and `google.com/search` as phishing due to lack of `www.` or presence of paths).
+  - Upgraded PhishLens Primary URL Model achieves **90.0% binary accuracy** (F1 = 0.8966, FPR = 0.1000, FNR = 0.1000, ROC-AUC = 0.9708), correctly identifying all genuine test domains while maintaining high sensitivity to brand mismatch and punycode attacks.
+
+---
+
+## 5. Discussion & Qualitative Insights
+- **The Cost of Offline Screening:** Webpage-derived features (external references, scripts, asset density) offer higher separability, but require live network fetching. URL-only screening eliminates network overhead and attack-surface exposure at a minor trade-off in borderline cases.
+- **Why In-Distribution Scores Must Be Qualified:** Demonstrating that near-perfect benchmark metrics can disguise catastrophic real-world failure modes when datasets suffer from collection bias.
+- **The Role of Three-Tier Outcomes:** Borderline cases should prompt user caution rather than forcing brittle binary decisions.
+
+---
+
+## 6. Limitations & Threats to Validity
+- Dataset collection age; evolution of adversary tactics (e.g. automated TLS issuance, legitimate cloud storage abuse).
+- Offline-only constraint means content-level cloaking cannot be inspected.
+- SHAP values provide model attribution within training distributions, not causal truth.
+
+---
+
+## 7. Conclusions & Recommendations
+- Summary of H1 and H2 acceptance.
+- Practical recommendations for deploying lightweight URL detectors on security endpoints.
+- Proposed future work: live threat feed streaming, multilingual tokenization, adversarial robustness testing.

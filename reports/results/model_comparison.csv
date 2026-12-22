@@ -1,0 +1,7 @@
+model,feature_set,n_features,accuracy,precision,recall,f1,fpr,fnr,roc_auc,train_time_s,inference_ms_per_1k
+Logistic Regression,full,48,0.9994,0.9995,0.9991,0.9993,0.0003,0.0009,1.0,1.79,1.7
+Decision Tree,full,48,0.9991,0.9992,0.9987,0.9989,0.0006,0.0013,0.9991,5.98,1.26
+Random Forest,full,48,0.9999,0.9999,0.9998,0.9999,0.0,0.0002,1.0,4.43,53.65
+Logistic Regression,reduced,10,0.9969,0.9954,0.9974,0.9964,0.0034,0.0026,0.9999,0.46,1.07
+Decision Tree,reduced,10,0.9977,0.9967,0.9979,0.9973,0.0024,0.0021,0.9978,1.21,2.12
+Random Forest,reduced,10,0.9991,0.9991,0.9989,0.999,0.0007,0.0011,0.9999,2.97,57.68
